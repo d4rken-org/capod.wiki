@@ -47,7 +47,7 @@ Any MacOS version should work. This example is from a Mac Air (M1) running Sonom
   <img src="https://github.com/user-attachments/assets/2ddf30f1-f5f8-44f2-8697-d28128325cfd" width="200">
 </a>
 
-5. Open that entry. At the bottom is an unticked checkbox called `Show password`. Click that. You will be prompted 3 times (yes actually 3 times, "Just MacOS Things :tm:`) to enter your password. If all done correctly, the text field next to the checkbox should show `<?xml version="1.0"...` (it's a lot of text in a very tiny textfield).
+5. Open that entry. At the bottom is an unticked checkbox called `Show password`. Click that. You will be prompted 3 times (yes actually 3 times, "Just MacOS Things :tm:) to enter your password. If all done correctly, the text field next to the checkbox should show `<?xml version="1.0"...` (it's a lot of text in a very tiny textfield).
 <a href="https://github.com/user-attachments/assets/7fcbb64a-5bcc-4aa4-9dc3-9fbf87a3c1d5">
   <img src="https://github.com/user-attachments/assets/7fcbb64a-5bcc-4aa4-9dc3-9fbf87a3c1d5" width="200">
 </a>
