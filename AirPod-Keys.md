@@ -20,6 +20,10 @@ The two key pieces of information that we need are:
 
 At present, there’s no direct method to retrieve the keys on an Android device. However, the **IRK** and **encryption key** remain the same, regardless of the device the AirPods are paired with. This means we can retrieve the keys by pairing the AirPods with a device that supports extracting them.
 
+### Using a virtual machine
+
+See https://github.com/2Elvin/Capod-Related-Information
+
 ### macOS
 
 Any MacOS version should work. This example is from a Mac Air (M1) running Sonoma 14.6.1.
