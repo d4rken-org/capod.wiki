@@ -22,7 +22,9 @@ At present, there’s no direct method to retrieve the keys on an Android device
 
 ### Using a virtual machine
 
-See https://github.com/2Elvin/Capod-Related-Information
+It's possible to retrieve the keys on any platform by using a virtual machine:
+
+[Guide](https://github.com/2Elvin/Capod-Related-Information) by [@2Elvin](https://github.com/2Elvin)
 
 ### macOS
 
