@@ -28,7 +28,7 @@ It's possible to retrieve the keys on any platform by using a virtual machine:
 
 ### macOS
 
-Any MacOS version should work. This example is from a Mac Air (M1) running Sonoma 14.6.1.
+[Might not work on all macOS versions](https://github.com/d4rken-org/capod/issues/356). This example is from a Mac Air (M1) running Sonoma 14.6.1.
 
 1. Pair the AirPods. They should show up in the list of Bluetooth devices.
 
