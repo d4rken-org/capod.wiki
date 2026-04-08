@@ -10,6 +10,7 @@ CAPod brings AirPods battery monitoring and smart features to Android. It reads 
 - **Auto pause/play** — Pause audio when you take an AirPod out
 - **Auto connect** — Automatically connect when AirPods are nearby
 - **Ear detection** — Know which pods are in use
+- **Device settings** — Control ANC modes, stem actions, and more on phones with the updated Android Bluetooth stack (CAPod 5.0+; see [FAQ](FAQ#can-capod-control-anc-eq-or-tap-gestures))
 
 ## Supported devices
 
@@ -24,7 +25,7 @@ All official AirPods and Beats models are supported — see the [full list in th
 
 ## Want more accurate battery readings?
 
-By default, battery shows in 10% steps (an Apple protocol limitation). You can unlock 1% granularity by extracting your AirPods' identity and encryption keys — see the **[Key Extraction Guide](AirPod-Keys)**.
+By default, battery shows in 10% steps (an Apple protocol limitation). You can unlock 1% granularity by extracting your AirPods' identity and encryption keys — see the **[Key Extraction Guide](AirPod-Keys)**. On phones with AAP support, CAPod 5.0+ usually retrieves these keys automatically; manual extraction is the fallback if auto-retrieval doesn't complete.
 
 ## Get help
 
