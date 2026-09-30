@@ -168,6 +168,67 @@ main "$@"
 
 _Via https://github.com/d4rken-org/capod/pull/597_
 
+#### Direct via script (POSIX `sh` variant)
+
+A shorter alternative that runs with plain `sh` (tested on macOS 27). It picks the first **connected** AirPods/Beats device, so connect them first. Requires `python3`.
+
+Thanks to [@ikcv](https://github.com/ikcv) :heart:
+
+<details>
+
+<summary>airpod_key_retrieval_posix.sh</summary>
+
+```sh
+ADDR="$(
+  system_profiler SPBluetoothDataType -json 2>/dev/null |
+  python3 -c '
+import json, sys, re
+
+data = json.load(sys.stdin)
+
+for controller in data.get("SPBluetoothDataType", []):
+    for item in controller.get("device_connected", []):
+        for name, info in item.items():
+            if re.search(r"AirPods|Beats", name, re.I):
+                print(info.get("device_address", ""))
+                raise SystemExit
+'
+)"
+
+if [ -z "$ADDR" ]; then
+  echo "No connected AirPods or Beats device found."
+  exit 1
+fi
+
+OUT="$(security find-generic-password \
+  -a "$ADDR" \
+  -s MobileBluetooth \
+  -g /Library/Keychains/System.keychain 2>&1)"
+
+IRK="$(printf '%s\n' "$OUT" |
+  sed -nE 's/.*<key>MagicAccIRK<\/key>[^<]*<string>([^<]+)<\/string>.*/\1/p')"
+
+ENC="$(printf '%s\n' "$OUT" |
+  sed -nE 's/.*<key>MagicAccEncKey<\/key>[^<]*<string>([^<]+)<\/string>.*/\1/p')"
+
+LOCAL="$(printf '%s\n' "$OUT" |
+  sed -nE 's/.*<key>LocalAddress<\/key>[^<]*<string>([^<]+)<\/string>.*/\1/p')"
+
+printf '\nAirPods Keys\n'
+printf '%s\n' '--------------------------------------------'
+printf 'AirPods Address : %s\n' "$ADDR"
+printf 'Mac Address     : %s\n' "$LOCAL"
+printf 'Identity Key    : %s\n' "$IRK"
+printf 'Encryption Key  : %s\n' "$ENC"
+printf '%s\n' '--------------------------------------------'
+```
+
+Run it with `sh airpod_key_retrieval_posix.sh`. If the key fields come out empty, the Keychain prompt was denied or the pods aren't paired with this Mac.
+
+</details>
+
+_Via https://github.com/d4rken-org/capod/pull/597#issuecomment-5877265267_
+
 #### Manual via user interface
 
 [Might not work on all macOS versions](https://github.com/d4rken-org/capod/issues/356). This example is from a Mac Air (M1) running Sonoma 14.6.1.
