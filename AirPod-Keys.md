@@ -18,7 +18,7 @@ The two key pieces of information that we need are:
 
 ## Retrieving the Keys
 
-At present, there’s no direct method to retrieve the keys on an Android device. However, the **IRK** and **encryption key** remain the same, regardless of the device the AirPods are paired with. This means we can retrieve the keys by pairing the AirPods with a device that supports extracting them.
+If your phone can't retrieve them automatically (see the note at the top), the **IRK** and **encryption key** remain the same, regardless of the device the AirPods are paired with. This means we can retrieve the keys by pairing the AirPods with a device that supports extracting them.
 
 ### Using a virtual machine
 
@@ -395,4 +395,10 @@ _Via https://github.com/d4rken-org/capod/issues/290#issuecomment-3046151031_
 
 ### Windows
 
-Similarly, you can retrieve the keys on Windows using the [Home Assistant Private BLE Device Integration](https://www.home-assistant.io/integrations/private_ble_device/).
+Not confirmed to work for AirPods yet. The [Home Assistant Private BLE Device guide](https://www.home-assistant.io/integrations/private_ble_device/#on-windows---for-any-devices-that-will-connect-to-a-computer) shows how to read a device's IRK from the Windows registry.
+
+* CAPod expects the IRK in the opposite byte order. Home Assistant uses the registry value as-is, so reverse the 16 bytes (pairs of hex digits, not single characters) before entering it: `00112233445566778899AABBCCDDEEFF` becomes `FFEEDDCCBBAA99887766554433221100`.
+* Copy the `IRK` value from the folder named after the AirPods' address. A single value named after the address is the classic pairing key, not an IRK.
+* There's no known Windows source for the encryption key (`MagicAccEncKey`). Leave that field empty.
+
+_Via https://github.com/d4rken-org/capod/discussions/757_
